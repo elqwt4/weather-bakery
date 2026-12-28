@@ -10,24 +10,39 @@ texture = ExtResource("1_yqjtg")
 1:0/0 = 0
 2:0/0 = 0
 3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_lnu2h")
 3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:1/size_in_atlas = Vector2i(2, 2)
 0:1/0 = 0
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:1/size_in_atlas = Vector2i(3, 2)
 2:1/0 = 0
 5:0/size_in_atlas = Vector2i(2, 1)
 5:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_8cj0n"]
+physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_yqjtg")
 sources/2 = SubResource("TileSetAtlasSource_lnu2h")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g2els"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qhqgy"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dqkch"]
 
 [node name="game" type="Node2D" unique_id=764556644]
 
@@ -42,3 +57,17 @@ layer_1/tile_data = PackedInt32Array(196603, 131074, 1, 65542, 131074, 1, -19661
 
 [node name="player" parent="." unique_id=1803457945 instance=ExtResource("3_lnu2h")]
 position = Vector2(160, 119)
+
+[node name="walls" type="StaticBody2D" parent="." unique_id=1443418308]
+
+[node name="left" type="CollisionShape2D" parent="walls" unique_id=932171535]
+position = Vector2(8, 90)
+shape = SubResource("WorldBoundaryShape2D_g2els")
+
+[node name="right" type="CollisionShape2D" parent="walls" unique_id=975798938]
+position = Vector2(312, 90)
+shape = SubResource("WorldBoundaryShape2D_qhqgy")
+
+[node name="bottom" type="CollisionShape2D" parent="walls" unique_id=571641033]
+position = Vector2(160, 178)
+shape = SubResource("WorldBoundaryShape2D_dqkch")
