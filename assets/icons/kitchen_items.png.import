@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbg3j6w66yf82"
-path="res://.godot/imported/cinnamoroll_32x32.png-e5e72a975897f3a1b0f265dc7dc33a8b.ctex"
+uid="uid://568owgxh013a"
+path="res://.godot/imported/kitchen_items.png-25ef61e2272a5086b91cf7dabffe1fcb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/icons/cinnamoroll_32x32.png"
-dest_files=["res://.godot/imported/cinnamoroll_32x32.png-e5e72a975897f3a1b0f265dc7dc33a8b.ctex"]
+source_file="res://assets/icons/kitchen_items.png"
+dest_files=["res://.godot/imported/kitchen_items.png-25ef61e2272a5086b91cf7dabffe1fcb.ctex"]
 
 [params]
 
