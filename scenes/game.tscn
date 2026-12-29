@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cbr5asbswukte" path="res://scenes/ingredient.tscn" id="3_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://mril53t54ehp" path="res://scenes/player.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://d4dke4315p3m3" path="res://scenes/bowl.tscn" id="4_iywne"]
+[ext_resource type="PackedScene" uid="uid://cy6jbhtsdxrks" path="res://scenes/oven.tscn" id="6_p57ef"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("1_yqjtg")
@@ -70,6 +71,9 @@ shape = SubResource("WorldBoundaryShape2D_qhqgy")
 [node name="bottom" type="CollisionShape2D" parent="walls" unique_id=571641033]
 position = Vector2(160, 178)
 shape = SubResource("WorldBoundaryShape2D_dqkch")
+
+[node name="oven" parent="." unique_id=830634151 instance=ExtResource("6_p57ef")]
+position = Vector2(208, 64)
 
 [node name="Node" type="Node" parent="." unique_id=1406864564]
 

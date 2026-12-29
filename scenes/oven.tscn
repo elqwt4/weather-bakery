@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cy6jbhtsdxrks"]
+
+[ext_resource type="Script" uid="uid://cwvofn5qi7p26" path="res://scripts/oven.gd" id="1_nd33l"]
+[ext_resource type="Texture2D" uid="uid://denub2t4ay23u" path="res://assets/icons/oven.png" id="1_pgxas"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iywne"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nd33l"]
+size = Vector2(30, 30)
+
+[node name="oven" type="Area2D" unique_id=830634151]
+collision_mask = 2
+script = ExtResource("1_nd33l")
+
+[node name="oven_png" type="Sprite2D" parent="." unique_id=1554683461]
+texture = ExtResource("1_pgxas")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1293722691]
+position = Vector2(0, 22)
+shape = SubResource("CircleShape2D_iywne")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=409294991]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1606740045]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_nd33l")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
