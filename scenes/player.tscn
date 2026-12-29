@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ddflfdpak5idb" path="res://assets/icons/cloud_baker.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://bnnx00bhtqndo" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://dihp1lmlj57ug" path="res://assets/icons/ingredients.png" id="3_qhqgy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3vyb7"]
 atlas = ExtResource("1_3vyb7")
@@ -245,6 +246,7 @@ animations = [{
 radius = 7.0
 
 [node name="player" type="CharacterBody2D" unique_id=1803457945]
+collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_g2els")
 
@@ -252,8 +254,14 @@ script = ExtResource("1_g2els")
 sprite_frames = SubResource("SpriteFrames_smehm")
 animation = &"happy"
 autoplay = "idle"
-frame_progress = 0.37396264
+frame_progress = 0.6409713
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=981816640]
 position = Vector2(0, 6)
 shape = SubResource("CircleShape2D_ur7pv")
+
+[node name="HeldItem" type="Sprite2D" parent="." unique_id=1952909259]
+visible = false
+position = Vector2(0, -23)
+texture = ExtResource("3_qhqgy")
+hframes = 3

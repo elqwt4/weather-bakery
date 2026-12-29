@@ -3,6 +3,7 @@ extends CharacterBody2D
 const SPEED = 80.0
 
 @onready var sprite = $AnimatedSprite2D
+@onready var item: Sprite2D = $HeldItem
 
 func _physics_process(_delta):
 	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -21,3 +22,9 @@ func _physics_process(_delta):
 		sprite.play("walk_up")
 	else:
 		sprite.play("idle")
+		
+var held_item = ""
+func pick_up(new_item, new_picture):
+	held_item= new_item
+	item.frame= new_picture
+	item.visible= true

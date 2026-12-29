@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://csxbegxf5ryab" path="res://assets/icons/kitchen_background.png" id="1_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://568owgxh013a" path="res://assets/icons/kitchen_items.png" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://cbr5asbswukte" path="res://scenes/ingredient.tscn" id="3_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://mril53t54ehp" path="res://scenes/player.tscn" id="3_lnu2h"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
@@ -55,9 +56,6 @@ layer_0/tile_data = PackedInt32Array(-262153, 131073, 0, -196617, 131073, 0, -13
 layer_1/name = "items"
 layer_1/tile_data = PackedInt32Array(196603, 131074, 1, 65542, 131074, 1, -196610, 327682, 0, -196613, 2, 1, -262138, 2, 1, -7, 65538, 0, -6, 65538, 0, -5, 65538, 0, -4, 65538, 0, -3, 65538, 0, -8, 2, 0, -2, 131074, 0, -65536, 2, 0, -65534, 131074, 0, -65535, 65538, 0, -9, 196610, 0, -65526, 196610, 0, -65527, 262146, 0, -262141, 327682, 0)
 
-[node name="player" parent="." unique_id=1803457945 instance=ExtResource("3_lnu2h")]
-position = Vector2(160, 119)
-
 [node name="walls" type="StaticBody2D" parent="." unique_id=1443418308]
 
 [node name="left" type="CollisionShape2D" parent="walls" unique_id=932171535]
@@ -71,3 +69,22 @@ shape = SubResource("WorldBoundaryShape2D_qhqgy")
 [node name="bottom" type="CollisionShape2D" parent="walls" unique_id=571641033]
 position = Vector2(160, 178)
 shape = SubResource("WorldBoundaryShape2D_dqkch")
+
+[node name="Node" type="Node" parent="." unique_id=1406864564]
+
+[node name="sun" parent="Node" unique_id=1667044306 instance=ExtResource("3_lbhrr")]
+position = Vector2(40, 66)
+item_name = "sun"
+
+[node name="rain" parent="Node" unique_id=843045884 instance=ExtResource("3_lbhrr")]
+position = Vector2(72, 66)
+item_name = "rain"
+picture = 1
+
+[node name="wind" parent="Node" unique_id=1985380908 instance=ExtResource("3_lbhrr")]
+position = Vector2(104, 66)
+item_name = "wind"
+picture = 2
+
+[node name="player" parent="." unique_id=1803457945 instance=ExtResource("3_lnu2h")]
+position = Vector2(160, 119)
