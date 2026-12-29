@@ -264,4 +264,4 @@ shape = SubResource("CircleShape2D_ur7pv")
 visible = false
 position = Vector2(0, -23)
 texture = ExtResource("3_qhqgy")
-hframes = 3
+hframes = 4

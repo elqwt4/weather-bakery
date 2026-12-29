@@ -32,3 +32,7 @@ func pick_up(new_item, new_picture):
 func empty_hands():
 	held_item= ""
 	item.visible= false
+
+func _process(delta):
+	if held_item != "" and Input.is_action_just_pressed("drop"):
+		empty_hands()
