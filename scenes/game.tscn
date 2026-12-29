@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://568owgxh013a" path="res://assets/icons/kitchen_items.png" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cbr5asbswukte" path="res://scenes/ingredient.tscn" id="3_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://mril53t54ehp" path="res://scenes/player.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://d4dke4315p3m3" path="res://scenes/bowl.tscn" id="4_iywne"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("1_yqjtg")
@@ -85,6 +86,9 @@ picture = 1
 position = Vector2(104, 66)
 item_name = "wind"
 picture = 2
+
+[node name="bowl" parent="Node" unique_id=714052550 instance=ExtResource("4_iywne")]
+position = Vector2(168, 62)
 
 [node name="player" parent="." unique_id=1803457945 instance=ExtResource("3_lnu2h")]
 position = Vector2(160, 119)

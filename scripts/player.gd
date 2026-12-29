@@ -28,3 +28,7 @@ func pick_up(new_item, new_picture):
 	held_item= new_item
 	item.frame= new_picture
 	item.visible= true
+
+func empty_hands():
+	held_item= ""
+	item.visible= false
