@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://c2uiy1uwt3gfw" path="res://assets/text/PixelOperator8.ttf" id="1_0tnpc"]
 [ext_resource type="Script" uid="uid://dsog4fwv4hohd" path="res://scripts/game.gd" id="1_vtaks"]
 [ext_resource type="Texture2D" uid="uid://csxbegxf5ryab" path="res://assets/icons/kitchen_background.png" id="1_yqjtg"]
+[ext_resource type="Texture2D" uid="uid://dnh1eyva4gps5" path="res://assets/icons/speech_bubble.png" id="2_bt5mj"]
 [ext_resource type="Texture2D" uid="uid://568owgxh013a" path="res://assets/icons/kitchen_items.png" id="2_lnu2h"]
 [ext_resource type="FontFile" uid="uid://db5xujjlyeqwn" path="res://assets/text/PixelOperator8-Bold.ttf" id="3_kvuet"]
 [ext_resource type="PackedScene" uid="uid://cbr5asbswukte" path="res://scenes/ingredient.tscn" id="3_lbhrr"]
@@ -21,6 +22,7 @@
 [ext_resource type="AudioStream" uid="uid://bwgyetdt5r7ka" path="res://assets/music/happy.wav" id="16_rysoc"]
 [ext_resource type="AudioStream" uid="uid://ccfmdlaql5on8" path="res://assets/music/sad.wav" id="17_ssvqc"]
 [ext_resource type="AudioStream" uid="uid://do1b50eqo6p54" path="res://assets/music/book.wav" id="18_ssvqc"]
+[ext_resource type="AudioStream" uid="uid://dv2tjs18n7q6b" path="res://assets/music/talk.wav" id="23_e1j6l"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dinhu"]
 bg_color = Color(1, 0.76862746, 0.8392157, 1)
@@ -133,17 +135,24 @@ offset_right = 304.0
 offset_bottom = 32.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(8, 144)
-color = Color(0.9019608, 0.8745098, 0.99215686, 1)
+color = Color(0.9019608, 0.8745098, 0.99215686, 0)
+
+[node name="bubble" type="Sprite2D" parent="UI/box" unique_id=1771123752]
+position = Vector2(0, -8)
+texture = ExtResource("2_bt5mj")
+centered = false
 
 [node name="speech" type="Label" parent="UI/box" unique_id=250999284]
 layout_mode = 0
-offset_right = 292.0
-offset_bottom = 24.0
+offset_left = 14.0
+offset_top = 6.0
+offset_right = 290.0
+offset_bottom = 28.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(6, 4)
 theme_override_colors/font_color = Color(0.35686275, 0.24705882, 0.4509804, 1)
 theme_override_fonts/font = ExtResource("1_0tnpc")
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 6
 autowrap_mode = 2
 
 [node name="daylabel" type="Label" parent="UI" unique_id=216378545]
@@ -315,7 +324,7 @@ wait_time = 0.2
 autostart = true
 
 [node name="villager" type="Sprite2D" parent="." unique_id=885513584]
-position = Vector2(264, 104)
+position = Vector2(265, 110)
 texture = ExtResource("7_gee14")
 hframes = 3
 vframes = 3
@@ -366,6 +375,11 @@ bus = &"sfx"
 
 [node name="book" type="AudioStreamPlayer2D" parent="." unique_id=977428633]
 stream = ExtResource("18_ssvqc")
+bus = &"sfx"
+
+[node name="talk" type="AudioStreamPlayer2D" parent="." unique_id=1266442750]
+stream = ExtResource("23_e1j6l")
+volume_db = -4.0
 bus = &"sfx"
 
 [connection signal="pressed" from="UI/tutorial/skip" to="UI/tutorial" method="_on_skip_pressed"]

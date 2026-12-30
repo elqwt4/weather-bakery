@@ -61,7 +61,7 @@ func _ready():
 func show_day():
 	var today = DAYS[day]
 	$villager.frame = today["frame"]
-	$UI/box/speech.text = today["text"]
+	speak(today["text"])
 	$UI/daylabel.text = "Level " + str(today["level"]) + "  Day " + str(day + 1)
 	$UI/empty.size.x = LEVEL_DAYS[today["level"]] * 12
 	$UI/full.size.x = hearts * 12
@@ -75,11 +75,11 @@ func react(weather):
 		hearts += 1
 		total+=1
 		$villager.frame = today["frame"] + 1
-		$UI/box/speech.text = today["happy"]
+		speak(today["text"])
 		$happy.play()
 	else:
 		$villager.frame = today["frame"] + 2
-		$UI/box/speech.text = today["sad"]
+		speak(today["text"])
 		$sad.play()
 	print("Hearts: ", hearts)
 	$UI/full.size.x = hearts * 12
@@ -115,3 +115,9 @@ func _process(_delta):
 func _on_clock_timeout():
 	get_tree().call_group("hint", "say", "Time's up!")
 	react("nothing")
+
+func speak(words):
+	$UI/box/speech.text = words
+	$UI/box/speech.visible_ratio = 0
+	create_tween().tween_property($UI/box/speech, "visible_ratio", 1, 0.8)
+	$talk.play()
