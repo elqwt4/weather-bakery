@@ -1,9 +1,13 @@
 extends Area2D
 
+
 var dough=""
 var baker_near=false
 var baker=null
+
+
 @onready var oven_png: Sprite2D = $oven_png
+@onready var baketimer: Timer = $baketimer
 
 func _on_body_entered(body):
 	baker_near=true
@@ -25,3 +29,20 @@ func _process(_delta):
 			oven_png.frame = 1
 			baker.empty_hands()
 			print("Baking ", dough)
+			baketimer.start()
+const RECIPES = {
+	"rain+sun" : "rainbow",
+	"sun+sun" : "sunny",
+	"rain+rain" : "rain",
+	"wind+wind" : "windy",
+	"sun+wind" : "breeze",
+	"rain+wind" : "snow"
+}
+
+
+
+func _on_baketimer_timeout() -> void:
+	var weather = RECIPES[dough]
+	print("Your ",weather," weather is ready.")
+	oven_png.frame = 0
+	dough = ""
