@@ -58,8 +58,15 @@ func _on_daytimer_timeout():
 	var old_level = DAYS[day]["level"]
 	day += 1
 	if day >= DAYS.size():
-		$UI/box/speech.text = "The end! Total hearts: " + str(total) + "/" + str(DAYS.size())
+		$endscreen/result.text = "The village loved your weather!\nHearts: " + str(total) + "/" + str(DAYS.size())
+		$endscreen.visible = true
+		get_tree().paused = true
 		return
 	if DAYS[day]["level"] != old_level:
 		hearts = 0
 	show_day()
+
+
+func _on_again_pressed():
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/title.tscn")
