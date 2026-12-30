@@ -31,6 +31,7 @@ func _process(_delta):
 			baker.empty_hands()
 			print("Baking ", dough)
 			baketimer.start()
+			$ovenstart.play()
 const RECIPES = {
 	"rain+sun" : "rainbow",
 	"sun+sun" : "sunny",
@@ -45,6 +46,7 @@ const RECIPES = {
 func _on_baketimer_timeout() -> void:
 	var weather = RECIPES[dough]
 	weather_baked.emit(weather)
+	$ovendone.play()
 	print("Your ",weather," weather is ready.")
 	oven_png.frame = 0
 	dough = ""

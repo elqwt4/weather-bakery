@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cwvofn5qi7p26" path="res://scripts/oven.gd" id="1_nd33l"]
 [ext_resource type="Texture2D" uid="uid://denub2t4ay23u" path="res://assets/icons/oven.png" id="1_pgxas"]
+[ext_resource type="AudioStream" uid="uid://cy5fha84dm7yn" path="res://assets/music/oven.wav" id="3_m1wc2"]
+[ext_resource type="AudioStream" uid="uid://csfjpylb4b2gc" path="res://assets/music/ding.wav" id="4_c6yvy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iywne"]
 
@@ -29,6 +31,14 @@ shape = SubResource("RectangleShape2D_nd33l")
 [node name="baketimer" type="Timer" parent="." unique_id=377295657]
 wait_time = 3.0
 one_shot = true
+
+[node name="ovenstart" type="AudioStreamPlayer2D" parent="." unique_id=1524164884]
+stream = ExtResource("3_m1wc2")
+bus = &"sfx"
+
+[node name="ovendone" type="AudioStreamPlayer2D" parent="." unique_id=1513574491]
+stream = ExtResource("4_c6yvy")
+bus = &"sfx"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

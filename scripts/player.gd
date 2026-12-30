@@ -28,6 +28,7 @@ func pick_up(new_item, new_picture):
 	held_item= new_item
 	item.frame= new_picture
 	item.visible= true
+	$pickup.play()
 
 func empty_hands():
 	held_item= ""
@@ -36,3 +37,4 @@ func empty_hands():
 func _process(delta):
 	if held_item != "" and Input.is_action_just_pressed("drop"):
 		empty_hands()
+		$drop.play()

@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://ddflfdpak5idb" path="res://assets/icons/cloud_baker.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://bnnx00bhtqndo" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://dihp1lmlj57ug" path="res://assets/icons/ingredients.png" id="3_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://b0e3k1escthy" path="res://assets/music/pickup.wav" id="4_qlg0r"]
+[ext_resource type="AudioStream" uid="uid://b6oyjs4p676r7" path="res://assets/music/drop.wav" id="5_tuyoq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3vyb7"]
 atlas = ExtResource("1_3vyb7")
@@ -265,3 +267,11 @@ visible = false
 position = Vector2(0, -23)
 texture = ExtResource("3_qhqgy")
 hframes = 4
+
+[node name="pickup" type="AudioStreamPlayer2D" parent="." unique_id=1660560527]
+stream = ExtResource("4_qlg0r")
+bus = &"sfx"
+
+[node name="drop" type="AudioStreamPlayer2D" parent="." unique_id=225244707]
+stream = ExtResource("5_tuyoq")
+bus = &"sfx"

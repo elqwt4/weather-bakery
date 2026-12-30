@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bi6eykh8dmbon"]
+
+[ext_resource type="AudioStream" uid="uid://b3ia4cl0y5p0i" path="res://assets/music/apple_cider.ogg" id="1_05ggv"]
+[ext_resource type="AudioStream" uid="uid://coxv6m651kqsq" path="res://assets/music/click.wav" id="2_ibx2e"]
+
+[node name="Music" type="AudioStreamPlayer2D" unique_id=921876276]
+process_mode = 3
+stream = ExtResource("1_05ggv")
+autoplay = true
+bus = &"bgm"
+
+[node name="click" type="AudioStreamPlayer2D" parent="." unique_id=665349628]
+stream = ExtResource("2_ibx2e")
+bus = &"sfx"

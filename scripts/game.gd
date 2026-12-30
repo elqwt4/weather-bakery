@@ -51,7 +51,7 @@ const DAYS = [
 
 const LEVEL_DAYS = {1: 3, 2: 3, 3: 4}
 
-var day = 0
+var day = 9
 var hearts =0
 var total = 0
 
@@ -74,9 +74,11 @@ func react(weather):
 		total+=1
 		$villager.frame = today["frame"] + 1
 		$UI/box/speech.text = today["happy"]
+		$happy.play()
 	else:
 		$villager.frame = today["frame"] + 2
 		$UI/box/speech.text = today["sad"]
+		$sad.play()
 	print("Hearts: ", hearts)
 	$UI/full.size.x = hearts * 12
 	$daytimer.start()
@@ -96,9 +98,11 @@ func _on_daytimer_timeout():
 
 
 func _on_again_pressed():
+	Music.get_node("click").play()
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/title.tscn")
 	
 func _process(_delta):
 	if Input.is_action_just_pressed("recipes"):
+		$book.play()
 		$UI/recipes.visible = not $UI/recipes.visible

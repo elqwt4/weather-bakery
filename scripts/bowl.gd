@@ -26,6 +26,7 @@ func _process(delta):
 			contents.append(baker.held_item)
 			sprite.frame +=1
 			baker.empty_hands()
+			$plop.play()
 			print("Your bowl has ", contents)
 		elif baker.held_item in INGREDIENTS and contents.size() >= 2:
 			print("Bowl is full.")

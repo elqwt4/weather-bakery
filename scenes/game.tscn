@@ -15,6 +15,9 @@
 [ext_resource type="Texture2D" uid="uid://dr7363df8sg2" path="res://assets/icons/villagers.png" id="7_gee14"]
 [ext_resource type="PackedScene" uid="uid://dpdtf0ilnlpa3" path="res://scenes/kitchenwindow.tscn" id="7_u5sy4"]
 [ext_resource type="Texture2D" uid="uid://jaigb7hxp71r" path="res://assets/icons/end_background.png" id="14_trtic"]
+[ext_resource type="AudioStream" uid="uid://bwgyetdt5r7ka" path="res://assets/music/happy.wav" id="16_rysoc"]
+[ext_resource type="AudioStream" uid="uid://ccfmdlaql5on8" path="res://assets/music/sad.wav" id="17_ssvqc"]
+[ext_resource type="AudioStream" uid="uid://do1b50eqo6p54" path="res://assets/music/book.wav" id="18_ssvqc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dinhu"]
 bg_color = Color(1, 0.76862746, 0.8392157, 1)
@@ -242,6 +245,18 @@ theme_override_fonts/font = ExtResource("3_kvuet")
 theme_override_font_sizes/font_size = 8
 theme_override_styles/normal = SubResource("StyleBoxFlat_p6dhs")
 text = "Play again"
+
+[node name="happy" type="AudioStreamPlayer2D" parent="." unique_id=1173604287]
+stream = ExtResource("16_rysoc")
+bus = &"sfx"
+
+[node name="sad" type="AudioStreamPlayer2D" parent="." unique_id=772539537]
+stream = ExtResource("17_ssvqc")
+bus = &"sfx"
+
+[node name="book" type="AudioStreamPlayer2D" parent="." unique_id=977428633]
+stream = ExtResource("18_ssvqc")
+bus = &"sfx"
 
 [connection signal="weather_baked" from="oven" to="." method="react"]
 [connection signal="weather_baked" from="oven" to="window/kitchenwindow" method="show_weather"]
