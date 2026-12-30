@@ -8,7 +8,7 @@ You play as a little cloud baker. Each day a villager tells you what they need, 
 
 - You bake weather instead of food. Three ingredients combine into six kinds of weather.
 - The puzzle is understanding the villager. Level 1 asks directly, Level 2 gives hints, and Level 3 uses riddles.
-- You can't lose. A wrong bake makes a villager sad and earns no heart, and the next day still comes.
+- There is no game over. A wrong bake or running out of time makes a villager sad and earns no heart, but the next day still comes.
 
 ## How to play
 
@@ -24,7 +24,7 @@ You play as a little cloud baker. Each day a villager tells you what they need, 
 3. Pick up the dough and put it in the oven.
 4. Earn a heart if the weather is right.
 
-There are 3 levels and 10 days.
+There are 3 levels and 10 days. Each day has a 60 second timer, which stops while the dough is baking. A short tutorial plays the first time and can be skipped.
 
 ## Running the game
 
