@@ -10,4 +10,7 @@ const VIEWS = {
 }
 
 func show_weather(weather):
-	frame = VIEWS[weather]
+	frame_coords.y = VIEWS[weather]
+
+func _on_anitimer_timeout():
+	frame_coords.x = (frame_coords.x + 1) % 4
