@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://s0m6wl78n5pu"]
+
+[ext_resource type="Texture2D" uid="uid://dkf15vc0yn5fw" path="res://assets/icons/title_background.png" id="1_4ignj"]
+[ext_resource type="Script" uid="uid://0j1g56ll8agh" path="res://scripts/title.gd" id="1_p6dhs"]
+[ext_resource type="FontFile" uid="uid://db5xujjlyeqwn" path="res://assets/text/PixelOperator8-Bold.ttf" id="3_pyl7j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b3w7a"]
+bg_color = Color(1, 0.76862746, 0.8392157, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.49019608, 0.41960785, 0.61960787, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="title" type="Node2D" unique_id=775492448]
+script = ExtResource("1_p6dhs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1125744498]
+texture = ExtResource("1_4ignj")
+centered = false
+
+[node name="gametitle" type="Label" parent="." unique_id=880347359]
+offset_top = 20.0
+offset_right = 320.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.35686275, 0.24705882, 0.4509804, 1)
+theme_override_colors/font_outline_color = Color(1, 0.98039216, 0.95686275, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_pyl7j")
+theme_override_font_sizes/font_size = 16
+text = "Weather Bakery"
+horizontal_alignment = 1
+
+[node name="start" type="Button" parent="." unique_id=1778807592]
+offset_left = 130.0
+offset_top = 45.0
+offset_right = 190.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0.35686275, 0.24705882, 0.4509804, 1)
+theme_override_fonts/font = ExtResource("3_pyl7j")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_b3w7a")
+text = "Start"
+
+[connection signal="pressed" from="start" to="." method="_on_start_pressed"]
