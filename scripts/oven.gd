@@ -31,6 +31,7 @@ func _process(_delta):
 			baker.empty_hands()
 			print("Baking ", dough)
 			baketimer.start()
+			get_tree().call_group("clock", "stop")
 			get_tree().call_group("tutorial", "did", "oven")
 			$ovenstart.play()
 const RECIPES = {

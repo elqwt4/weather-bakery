@@ -65,6 +65,8 @@ func show_day():
 	$UI/daylabel.text = "Level " + str(today["level"]) + "  Day " + str(day + 1)
 	$UI/empty.size.x = LEVEL_DAYS[today["level"]] * 12
 	$UI/full.size.x = hearts * 12
+	if not $UI/tutorial.visible:
+		$clock.start(60)
 
 func react(weather):
 	if not $daytimer.is_stopped(): return
@@ -97,6 +99,7 @@ func _on_daytimer_timeout():
 	show_day()
 
 
+
 func _on_again_pressed():
 	Music.get_node("click").play()
 	get_tree().paused = false
@@ -106,3 +109,9 @@ func _process(_delta):
 	if Input.is_action_just_pressed("recipes"):
 		$book.play()
 		$UI/recipes.visible = not $UI/recipes.visible
+	$UI/timelabel.visible = not $clock.is_stopped()
+	$UI/timelabel.text = "Time " + str(ceili($clock.time_left))
+
+func _on_clock_timeout():
+	get_tree().call_group("hint", "say", "Time's up!")
+	react("nothing")
