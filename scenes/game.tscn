@@ -145,9 +145,9 @@ centered = false
 [node name="speech" type="Label" parent="UI/box" unique_id=250999284]
 layout_mode = 0
 offset_left = 14.0
-offset_top = 6.0
+offset_top = 4.0
 offset_right = 290.0
-offset_bottom = 28.0
+offset_bottom = 26.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(6, 4)
 theme_override_colors/font_color = Color(0.35686275, 0.24705882, 0.4509804, 1)
@@ -330,7 +330,7 @@ hframes = 3
 vframes = 3
 
 [node name="player" parent="." unique_id=1803457945 instance=ExtResource("3_lnu2h")]
-position = Vector2(262, 72)
+position = Vector2(262, 80)
 
 [node name="daytimer" type="Timer" parent="." unique_id=298780565]
 wait_time = 5.0

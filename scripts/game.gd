@@ -75,11 +75,11 @@ func react(weather):
 		hearts += 1
 		total+=1
 		$villager.frame = today["frame"] + 1
-		speak(today["text"])
+		speak(today["happy"])
 		$happy.play()
 	else:
 		$villager.frame = today["frame"] + 2
-		speak(today["text"])
+		speak(today["sad"])
 		$sad.play()
 	print("Hearts: ", hearts)
 	$UI/full.size.x = hearts * 12
