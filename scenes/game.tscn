@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://d4dke4315p3m3" path="res://scenes/bowl.tscn" id="4_iywne"]
 [ext_resource type="Texture2D" uid="uid://dqngt42ff6ij2" path="res://assets/icons/heart_empty_1.png" id="4_kvuet"]
 [ext_resource type="Texture2D" uid="uid://dho04423v2kto" path="res://assets/icons/heart_full_1.png" id="5_trtic"]
+[ext_resource type="Script" uid="uid://d2q1l1ng71d71" path="res://scripts/tutorial.gd" id="6_5newe"]
 [ext_resource type="Script" uid="uid://twdy0gmeyefa" path="res://scripts/hint.gd" id="6_264po"]
 [ext_resource type="Texture2D" uid="uid://fn6ij46um3lt" path="res://assets/icons/recipe_card.png" id="6_ir15t"]
 [ext_resource type="PackedScene" uid="uid://cy6jbhtsdxrks" path="res://scenes/oven.tscn" id="6_p57ef"]
@@ -32,6 +33,31 @@ corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1kice"]
+bg_color = Color(1, 0.9647059, 0.9254902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.49019608, 0.41960785, 0.61960787, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pl11u"]
+bg_color = Color(1, 0.9647059, 0.9254902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.49019608, 0.41960785, 0.61960787, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 4
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("1_yqjtg")
@@ -137,6 +163,38 @@ offset_bottom = 30.0
 texture = ExtResource("5_trtic")
 expand_mode = 1
 stretch_mode = 1
+
+[node name="tutorial" type="Panel" parent="UI" unique_id=548572970 groups=["tutorial"]]
+offset_left = 8.0
+offset_top = 102.0
+offset_right = 240.0
+offset_bottom = 119.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1kice")
+script = ExtResource("6_5newe")
+
+[node name="tip" type="Label" parent="UI/tutorial" unique_id=15226112]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 3.0
+offset_right = 196.0
+offset_bottom = 15.0
+theme_override_colors/font_color = Color(0.35686275, 0.24705882, 0.4509804, 1)
+theme_override_fonts/font = ExtResource("1_0tnpc")
+theme_override_font_sizes/font_size = 8
+
+[node name="skip" type="Button" parent="UI/tutorial" unique_id=888160816]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 2.0
+offset_right = 230.0
+offset_bottom = 15.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35686275, 0.24705882, 0.4509804, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_0tnpc")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_pl11u")
+text = "Skip"
 
 [node name="hint" type="Label" parent="UI" unique_id=254683002 groups=["hint"]]
 visible = false
@@ -283,6 +341,7 @@ bus = &"sfx"
 stream = ExtResource("18_ssvqc")
 bus = &"sfx"
 
+[connection signal="pressed" from="UI/tutorial/skip" to="UI/tutorial" method="_on_skip_pressed"]
 [connection signal="timeout" from="UI/hint/hidetimer" to="UI/hint" method="_on_hidetimer_timeout"]
 [connection signal="weather_baked" from="oven" to="." method="react"]
 [connection signal="weather_baked" from="oven" to="window/kitchenwindow" method="show_weather"]

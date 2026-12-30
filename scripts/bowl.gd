@@ -27,6 +27,7 @@ func _process(delta):
 			sprite.frame +=1
 			baker.empty_hands()
 			$plop.play()
+			get_tree().call_group("tutorial", "did", "bowl")
 		elif baker.held_item in INGREDIENTS and contents.size() >= 2:
 			get_tree().call_group("hint", "say", "Bowl is full!")
 		elif baker.held_item != "" and baker.held_item not in INGREDIENTS:
@@ -37,6 +38,7 @@ func _process(delta):
 			contents.sort()
 			var mix = contents[0] + "+" + contents[1]
 			baker.pick_up(mix, 3)
+			get_tree().call_group("tutorial", "did", "dough")
 			contents.clear()
 			sprite.frame = 0
 			print("Picked up ", mix)

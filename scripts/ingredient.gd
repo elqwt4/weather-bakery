@@ -24,7 +24,11 @@ func _on_body_exited(body):
 
 func _process(_delta):
 	if baker_near and Input.is_action_just_pressed("interact"):
-		if baker.held_item == "":
+		var tutorial = get_tree().get_first_node_in_group("tutorial")
+		if tutorial.visible and item_name != "sun":
+			get_tree().call_group("hint", "say", "Try the sun first!")
+		elif baker.held_item == "":
 			baker.pick_up(item_name, picture)
+			get_tree().call_group("tutorial", "did", "pickup")
 		else:
 			get_tree().call_group("hint", "say", "Hands full! Press Q to drop it.")
