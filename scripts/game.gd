@@ -25,6 +25,7 @@ const LEVEL_DAYS = {1: 3, 2: 3, 3: 4}
 
 var day = 0
 var hearts =0
+var total = 0
 
 func _ready():
 	show_day()
@@ -38,9 +39,11 @@ func show_day():
 	$UI/full.size.x = hearts * 12
 
 func react(weather):
+	if not $daytimer.is_stopped(): return
 	var today = DAYS[day]
 	if weather == today["wants"]:
 		hearts += 1
+		total+=1
 		$villager.frame = today["frame"] + 1
 		$UI/box/speech.text = today["happy"]
 	else:
@@ -48,3 +51,15 @@ func react(weather):
 		$UI/box/speech.text = today["sad"]
 	print("Hearts: ", hearts)
 	$UI/full.size.x = hearts * 12
+	$daytimer.start()
+
+
+func _on_daytimer_timeout():
+	var old_level = DAYS[day]["level"]
+	day += 1
+	if day >= DAYS.size():
+		$UI/box/speech.text = "The end! Total hearts: " + str(total) + "/" + str(DAYS.size())
+		return
+	if DAYS[day]["level"] != old_level:
+		hearts = 0
+	show_day()

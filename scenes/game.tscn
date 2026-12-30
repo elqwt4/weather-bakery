@@ -76,7 +76,7 @@ offset_right = 304.0
 offset_bottom = 32.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(8, 144)
-color = Color(1, 0.9647059, 0.9254902, 1)
+color = Color(0.9019608, 0.8745098, 0.99215686, 1)
 
 [node name="speech" type="Label" parent="UI/box" unique_id=250999284]
 layout_mode = 0
@@ -181,6 +181,11 @@ vframes = 3
 [node name="player" parent="." unique_id=1803457945 instance=ExtResource("3_lnu2h")]
 position = Vector2(160, 119)
 
+[node name="daytimer" type="Timer" parent="." unique_id=298780565]
+wait_time = 4.0
+one_shot = true
+
 [connection signal="weather_baked" from="oven" to="." method="react"]
 [connection signal="weather_baked" from="oven" to="window/kitchenwindow" method="show_weather"]
 [connection signal="weather_baked" from="oven" to="window/kitchenwindow2" method="show_weather"]
+[connection signal="timeout" from="daytimer" to="." method="_on_daytimer_timeout"]
