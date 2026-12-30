@@ -27,4 +27,4 @@ func _process(_delta):
 		if baker.held_item == "":
 			baker.pick_up(item_name, picture)
 		else:
-			print("Hands full! Press Q to drop it first.")
+			get_tree().call_group("hint", "say", "Hands full! Press Q to drop it.")

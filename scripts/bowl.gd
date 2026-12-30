@@ -27,13 +27,12 @@ func _process(delta):
 			sprite.frame +=1
 			baker.empty_hands()
 			$plop.play()
-			print("Your bowl has ", contents)
 		elif baker.held_item in INGREDIENTS and contents.size() >= 2:
-			print("Bowl is full.")
+			get_tree().call_group("hint", "say", "Bowl is full!")
 		elif baker.held_item != "" and baker.held_item not in INGREDIENTS:
-			print("You can't put the dough back here!")
+			get_tree().call_group("hint", "say", "You can't put the dough back here!")
 		elif baker.held_item == "" and contents.size() <2:
-			print("Bring an item to the bowl.")
+			get_tree().call_group("hint", "say", "Bring an item to the bowl.")
 		elif baker.held_item == "" and contents.size() >= 2:
 			contents.sort()
 			var mix = contents[0] + "+" + contents[1]

@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://d4dke4315p3m3" path="res://scenes/bowl.tscn" id="4_iywne"]
 [ext_resource type="Texture2D" uid="uid://dqngt42ff6ij2" path="res://assets/icons/heart_empty_1.png" id="4_kvuet"]
 [ext_resource type="Texture2D" uid="uid://dho04423v2kto" path="res://assets/icons/heart_full_1.png" id="5_trtic"]
+[ext_resource type="Script" uid="uid://twdy0gmeyefa" path="res://scripts/hint.gd" id="6_264po"]
 [ext_resource type="Texture2D" uid="uid://fn6ij46um3lt" path="res://assets/icons/recipe_card.png" id="6_ir15t"]
 [ext_resource type="PackedScene" uid="uid://cy6jbhtsdxrks" path="res://scenes/oven.tscn" id="6_p57ef"]
 [ext_resource type="Texture2D" uid="uid://dr7363df8sg2" path="res://assets/icons/villagers.png" id="7_gee14"]
@@ -136,6 +137,25 @@ texture = ExtResource("5_trtic")
 expand_mode = 1
 stretch_mode = 1
 
+[node name="hint" type="Label" parent="UI" unique_id=254683002 groups=["hint"]]
+visible = false
+offset_left = 30.0
+offset_top = 128.0
+offset_right = 290.0
+offset_bottom = 144.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("1_0tnpc")
+theme_override_font_sizes/font_size = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("6_264po")
+
+[node name="hidetimer" type="Timer" parent="UI/hint" unique_id=1662221204]
+wait_time = 3.0
+one_shot = true
+
 [node name="recipes" type="Sprite2D" parent="UI" unique_id=22938131]
 visible = false
 position = Vector2(160, 88)
@@ -258,6 +278,7 @@ bus = &"sfx"
 stream = ExtResource("18_ssvqc")
 bus = &"sfx"
 
+[connection signal="timeout" from="UI/hint/hidetimer" to="UI/hint" method="_on_hidetimer_timeout"]
 [connection signal="weather_baked" from="oven" to="." method="react"]
 [connection signal="weather_baked" from="oven" to="window/kitchenwindow" method="show_weather"]
 [connection signal="weather_baked" from="oven" to="window/kitchenwindow2" method="show_weather"]
