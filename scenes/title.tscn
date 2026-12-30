@@ -3,8 +3,33 @@
 [ext_resource type="Texture2D" uid="uid://dkf15vc0yn5fw" path="res://assets/icons/title_background.png" id="1_4ignj"]
 [ext_resource type="Script" uid="uid://0j1g56ll8agh" path="res://scripts/title.gd" id="1_p6dhs"]
 [ext_resource type="FontFile" uid="uid://db5xujjlyeqwn" path="res://assets/text/PixelOperator8-Bold.ttf" id="3_pyl7j"]
+[ext_resource type="FontFile" uid="uid://c2uiy1uwt3gfw" path="res://assets/text/PixelOperator8.ttf" id="4_pyl7j"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b3w7a"]
+bg_color = Color(1, 0.76862746, 0.8392157, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.49019608, 0.41960785, 0.61960787, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trtic"]
+bg_color = Color(1, 0.9647059, 0.9254902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.49019608, 0.41960785, 0.61960787, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ir15t"]
 bg_color = Color(1, 0.76862746, 0.8392157, 1)
 border_width_left = 1
 border_width_top = 1
@@ -46,4 +71,43 @@ theme_override_font_sizes/font_size = 8
 theme_override_styles/normal = SubResource("StyleBoxFlat_b3w7a")
 text = "Start"
 
+[node name="howto" type="Panel" parent="." unique_id=1991507047]
+visible = false
+offset_left = 50.0
+offset_top = 16.0
+offset_right = 270.0
+offset_bottom = 140.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_trtic")
+
+[node name="rules" type="Label" parent="howto" unique_id=1762414455]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 210.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(0.35686275, 0.24705882, 0.4509804, 1)
+theme_override_fonts/font = ExtResource("4_pyl7j")
+theme_override_font_sizes/font_size = 8
+text = "HOW TO PLAY
+Arrow keys, WASD: walk
+E: pick up, mix and bake
+Q: drop what you hold
+R: open the recipe book
+
+Put 2 ingredients in the bowl, take the dough and bake it to make the weather!"
+autowrap_mode = 2
+
+[node name="go" type="Button" parent="howto" unique_id=387508188]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 106.0
+offset_right = 155.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_pyl7j")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_ir15t")
+text = "Let's bake!"
+
 [connection signal="pressed" from="start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="howto/go" to="." method="_on_go_pressed"]

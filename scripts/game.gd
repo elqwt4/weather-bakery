@@ -51,7 +51,7 @@ const DAYS = [
 
 const LEVEL_DAYS = {1: 3, 2: 3, 3: 4}
 
-var day = 3
+var day = 0
 var hearts =0
 var total = 0
 
@@ -98,3 +98,7 @@ func _on_daytimer_timeout():
 func _on_again_pressed():
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/title.tscn")
+	
+func _process(_delta):
+	if Input.is_action_just_pressed("recipes"):
+		$UI/recipes.visible = not $UI/recipes.visible
