@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://bqypw85ifhgwd"]
 
+[ext_resource type="FontFile" uid="uid://c2uiy1uwt3gfw" path="res://assets/text/PixelOperator8.ttf" id="1_0tnpc"]
+[ext_resource type="Script" uid="uid://dsog4fwv4hohd" path="res://scripts/game.gd" id="1_vtaks"]
 [ext_resource type="Texture2D" uid="uid://csxbegxf5ryab" path="res://assets/icons/kitchen_background.png" id="1_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://568owgxh013a" path="res://assets/icons/kitchen_items.png" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cbr5asbswukte" path="res://scenes/ingredient.tscn" id="3_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://mril53t54ehp" path="res://scenes/player.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://d4dke4315p3m3" path="res://scenes/bowl.tscn" id="4_iywne"]
 [ext_resource type="PackedScene" uid="uid://cy6jbhtsdxrks" path="res://scenes/oven.tscn" id="6_p57ef"]
+[ext_resource type="Texture2D" uid="uid://dr7363df8sg2" path="res://assets/icons/villagers.png" id="7_gee14"]
 [ext_resource type="PackedScene" uid="uid://dpdtf0ilnlpa3" path="res://scenes/kitchenwindow.tscn" id="7_u5sy4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
@@ -49,6 +52,27 @@ normal = Vector2(-1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dqkch"]
 
 [node name="game" type="Node2D" unique_id=764556644]
+script = ExtResource("1_vtaks")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2076099743]
+
+[node name="box" type="ColorRect" parent="UI" unique_id=324843160]
+offset_right = 304.0
+offset_bottom = 32.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(8, 144)
+color = Color(1, 0.8113482, 0.7004133, 1)
+
+[node name="speech" type="Label" parent="UI/box" unique_id=250999284]
+layout_mode = 0
+offset_right = 292.0
+offset_bottom = 24.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(6, 4)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_0tnpc")
+theme_override_font_sizes/font_size = 8
+autowrap_mode = 2
 
 [node name="TileMap" type="TileMap" parent="." unique_id=236727918]
 position = Vector2(144, 80)
@@ -70,39 +94,47 @@ position = Vector2(312, 90)
 shape = SubResource("WorldBoundaryShape2D_qhqgy")
 
 [node name="bottom" type="CollisionShape2D" parent="walls" unique_id=571641033]
-position = Vector2(160, 178)
+position = Vector2(160, 140)
 shape = SubResource("WorldBoundaryShape2D_dqkch")
 
 [node name="oven" parent="." unique_id=830634151 instance=ExtResource("6_p57ef")]
 position = Vector2(208, 64)
 
-[node name="Node" type="Node" parent="." unique_id=1406864564]
+[node name="items" type="Node" parent="." unique_id=1406864564]
 
-[node name="sun" parent="Node" unique_id=1667044306 instance=ExtResource("3_lbhrr")]
+[node name="sun" parent="items" unique_id=1667044306 instance=ExtResource("3_lbhrr")]
 position = Vector2(40, 66)
 item_name = "sun"
 
-[node name="rain" parent="Node" unique_id=843045884 instance=ExtResource("3_lbhrr")]
+[node name="rain" parent="items" unique_id=843045884 instance=ExtResource("3_lbhrr")]
 position = Vector2(72, 66)
 item_name = "rain"
 picture = 1
 
-[node name="wind" parent="Node" unique_id=1985380908 instance=ExtResource("3_lbhrr")]
+[node name="wind" parent="items" unique_id=1985380908 instance=ExtResource("3_lbhrr")]
 position = Vector2(104, 66)
 item_name = "wind"
 picture = 2
 
-[node name="bowl" parent="Node" unique_id=714052550 instance=ExtResource("4_iywne")]
+[node name="bowl" parent="items" unique_id=714052550 instance=ExtResource("4_iywne")]
 position = Vector2(168, 62)
+
+[node name="window" type="Node" parent="." unique_id=2092479513]
+
+[node name="kitchenwindow" parent="window" unique_id=1000387742 instance=ExtResource("7_u5sy4")]
+position = Vector2(72, 24)
+
+[node name="kitchenwindow2" parent="window" unique_id=1841236971 instance=ExtResource("7_u5sy4")]
+position = Vector2(248, 24)
+
+[node name="villager" type="Sprite2D" parent="." unique_id=885513584]
+position = Vector2(264, 104)
+texture = ExtResource("7_gee14")
+hframes = 3
+vframes = 3
 
 [node name="player" parent="." unique_id=1803457945 instance=ExtResource("3_lnu2h")]
 position = Vector2(160, 119)
 
-[node name="kitchenwindow" parent="." unique_id=1000387742 instance=ExtResource("7_u5sy4")]
-position = Vector2(72, 24)
-
-[node name="kitchenwindow2" parent="." unique_id=1841236971 instance=ExtResource("7_u5sy4")]
-position = Vector2(248, 24)
-
-[connection signal="weather_baked" from="oven" to="kitchenwindow" method="show_weather"]
-[connection signal="weather_baked" from="oven" to="kitchenwindow2" method="show_weather"]
+[connection signal="weather_baked" from="oven" to="window/kitchenwindow" method="show_weather"]
+[connection signal="weather_baked" from="oven" to="window/kitchenwindow2" method="show_weather"]
