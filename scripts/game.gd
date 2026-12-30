@@ -51,7 +51,7 @@ const DAYS = [
 
 const LEVEL_DAYS = {1: 3, 2: 3, 3: 4}
 
-var day = 9
+var day = 0
 var hearts =0
 var total = 0
 
