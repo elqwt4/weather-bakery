@@ -1,12 +1,30 @@
 extends Node2D
 
 const DAYS = [
-	{"frame": 0, "wants": "sunny", "text": "Bunny: My laundry is soaked! Can you bake a bright day?"},
-	{"frame": 3, "wants": "rainbow", "text": "Frog: I wanna cancel the picnic! I wish it was a rainy day."},
-	{"frame": 6, "wants": "snow", "text": "Fox: I recently bought some kites. I wanna fly them with my friends today."},
+	{"frame": 0,
+	"level" : 1,
+	"wants": "sunny",
+	"text": "Bunny: My laundry is soaked! Can you bake a bright day?",
+	"happy": "Bunny: Yay, sunshine! My socks are warm and fluffy again!",
+	"sad": "Bunny: Oh no... my laundry is still dripping."},
+	{"frame": 3,
+	"level" : 1,
+	"wants": "rainbow",
+	"text": "Frog: I'm painting a picture, but I need more colours! Can you fill the sky with them?",
+	"happy": "Frog: Ribbit! Every colour at once! My painting is perfect!",
+	"sad": "Frog: Aww... my painting still looks so plain."},
+	{"frame": 6,
+	"level" : 1,
+	"wants": "snow",
+	"text": "Fox: I got a new sled! Can you make the hills white and slippery?",
+	"happy": "Fox: Wheee! Best sled ride ever!",
+	"sad": "Fox: Oh... my sled won't slide in this weather."},
 ]
 
+const LEVEL_DAYS = {1: 3, 2: 3, 3: 4}
+
 var day = 0
+var hearts =0
 
 func _ready():
 	show_day()
@@ -15,3 +33,18 @@ func show_day():
 	var today = DAYS[day]
 	$villager.frame = today["frame"]
 	$UI/box/speech.text = today["text"]
+	$UI/daylabel.text = "Level " + str(today["level"]) + "  Day " + str(day + 1)
+	$UI/empty.size.x = LEVEL_DAYS[today["level"]] * 12
+	$UI/full.size.x = hearts * 12
+
+func react(weather):
+	var today = DAYS[day]
+	if weather == today["wants"]:
+		hearts += 1
+		$villager.frame = today["frame"] + 1
+		$UI/box/speech.text = today["happy"]
+	else:
+		$villager.frame = today["frame"] + 2
+		$UI/box/speech.text = today["sad"]
+	print("Hearts: ", hearts)
+	$UI/full.size.x = hearts * 12
