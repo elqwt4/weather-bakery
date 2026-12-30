@@ -24,4 +24,7 @@ func _on_body_exited(body):
 
 func _process(_delta):
 	if baker_near and Input.is_action_just_pressed("interact"):
-		baker.pick_up(item_name, picture)
+		if baker.held_item == "":
+			baker.pick_up(item_name, picture)
+		else:
+			print("Hands full! Press Q to drop it first.")
