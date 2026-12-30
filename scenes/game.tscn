@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://mril53t54ehp" path="res://scenes/player.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://d4dke4315p3m3" path="res://scenes/bowl.tscn" id="4_iywne"]
 [ext_resource type="PackedScene" uid="uid://cy6jbhtsdxrks" path="res://scenes/oven.tscn" id="6_p57ef"]
+[ext_resource type="PackedScene" uid="uid://dpdtf0ilnlpa3" path="res://scenes/kitchenwindow.tscn" id="7_u5sy4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("1_yqjtg")
@@ -96,3 +97,12 @@ position = Vector2(168, 62)
 
 [node name="player" parent="." unique_id=1803457945 instance=ExtResource("3_lnu2h")]
 position = Vector2(160, 119)
+
+[node name="kitchenwindow" parent="." unique_id=1000387742 instance=ExtResource("7_u5sy4")]
+position = Vector2(72, 24)
+
+[node name="kitchenwindow2" parent="." unique_id=1841236971 instance=ExtResource("7_u5sy4")]
+position = Vector2(248, 24)
+
+[connection signal="weather_baked" from="oven" to="kitchenwindow" method="show_weather"]
+[connection signal="weather_baked" from="oven" to="kitchenwindow2" method="show_weather"]

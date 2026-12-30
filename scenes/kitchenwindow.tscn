@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dpdtf0ilnlpa3"]
+
+[ext_resource type="Texture2D" uid="uid://curmc3f2daakk" path="res://assets/icons/window.png" id="1_t4red"]
+[ext_resource type="Script" uid="uid://da0kuq0cxsi7q" path="res://scripts/kitchenwindow.gd" id="2_qh2qt"]
+
+[node name="kitchenwindow" type="Sprite2D" unique_id=1000387742]
+texture = ExtResource("1_t4red")
+hframes = 7
+script = ExtResource("2_qh2qt")

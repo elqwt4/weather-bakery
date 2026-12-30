@@ -1,5 +1,6 @@
 extends Area2D
 
+signal weather_baked(weather)
 
 var dough=""
 var baker_near=false
@@ -43,6 +44,7 @@ const RECIPES = {
 
 func _on_baketimer_timeout() -> void:
 	var weather = RECIPES[dough]
+	weather_baked.emit(weather)
 	print("Your ",weather," weather is ready.")
 	oven_png.frame = 0
 	dough = ""
